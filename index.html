@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Will You Be My Valentine? 💕</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --pink: #ff6b9d;
+            --deep-pink: #c2185b;
+            --light-pink: #fce4ec;
+            --rose: #e91e63;
+            --gold: #ffd700;
+            --white: #ffffff;
+            --dark: #880e4f;
+            --gradient1: linear-gradient(135deg, #ff6b9d 0%, #c2185b 100%);
+            --gradient2: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+            --shadow: 0 10px 40px rgba(194, 24, 91, 0.3);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 30%, #f48fb1 60%, #ec407a 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating Hearts Background */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            animation: floatUp linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(1);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(720deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* Sparkle Animation */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+            animation: sparkleAnim 0.6s ease-out forwards;
+        }
+
+        @keyframes sparkleAnim {
+            0% { transform: scale(0) rotate(0deg); opacity: 1; }
+            100% { transform: scale(1.5) rotate(180deg); opacity: 0; }
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: 'Dancing Script', cursive;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--deep-pink);
+            text-decoration: none;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            list-style: none;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 14px;
+            padding: 8px 16px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: var(--deep-pink);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(194, 24, 91, 0.4);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--deep-pink);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+            padding-top: 100px;
+            min-height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeInSection 0.5s ease;
+        }
+
+        @keyframes fadeInSection {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Section - Valentine Question */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 100px);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .valentine-card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-radius: 30px;
+            padding: 60px 50px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: var(--shadow), 0 0 80px rgba(233, 30, 99, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .valentine-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(180deg); }
+        }
+
+        .big-heart {
+            font-size: 80px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            display: inline-block;
+            filter: drop-shadow(0 5px 15px rgba(233, 30, 99, 0.5));
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.1); }
+        }
+
+        .valentine-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 48px;
+            color: var(--deep-pink);
+            margin: 20px 0;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .valentine-subtitle {
+            font-size: 18px;
+            color: var(--dark);
+            margin-bottom: 40px;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-yes {
+            padding: 18px 50px;
+            font-size: 20px;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            background: var(--gradient1);
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 25px rgba(194, 24, 91, 0.4);
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-yes::after {
+            content: '💕';
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 10px 40px rgba(194, 24, 91, 0.6);
+        }
+
+        .btn-no {
+            padding: 18px 50px;
+            font-size: 20px;
+            font-weight: 600;
+            border: 3px solid var(--deep-pink);
+            border-radius: 50px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.5);
+            color: var(--deep-pink);
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+        }
+
+        .btn-no:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        /* No button running away */
+        .btn-no.running {
+            position: relative;
+        }
+
+        /* Response Messages */
+        .response-message {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .response-message.show {
+            display: block;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .response-emoji {
+            font-size: 100px;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .response-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 36px;
+            color: var(--deep-pink);
+            margin-bottom: 15px;
+        }
+
+        .response-sub {
+            font-size: 16px;
+            color: var(--dark);
+        }
+
+        /* Confetti */
+        .confetti-piece {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* CRUD Section */
+        .crud-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .crud-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .crud-header h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 42px;
+            color: var(--deep-pink);
+            margin-bottom: 10px;
+        }
+
+        .crud-header p {
+            color: var(--dark);
+            font-size: 16px;
+        }
+
+        /* Form Styles */
+        .message-form {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 20px;
+            border: 2px solid rgba(194, 24, 91, 0.2);
+            border-radius: 15px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            background: rgba(255, 255, 255, 0.7);
+            color: var(--dark);
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--deep-pink);
+            box-shadow: 0 0 20px rgba(194, 24, 91, 0.15);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .btn-submit {
+            padding: 16px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            background: var(--gradient1);
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 25px rgba(194, 24, 91, 0.4);
+            font-family: 'Poppins', sans-serif;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 35px rgba(194, 24, 91, 0.5);
+        }
+
+        .btn-submit:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-cancel {
+            padding: 16px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            border: 2px solid var(--deep-pink);
+            border-radius: 50px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.5);
+            color: var(--deep-pink);
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-cancel:hover {
+            background: rgba(255, 255, 255, 0.8);
+            transform: translateY(-2px);
+        }
+
+        /* Messages List */
+        .messages-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .message-card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 25px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 30px rgba(194, 24, 91, 0.15);
+            transition: all 0.3s ease;
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .message-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(194, 24, 91, 0.25);
+        }
+
+        .message-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .message-sender {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--deep-pink);
+        }
+
+        .message-type {
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .type-love {
+            background: rgba(233, 30, 99, 0.15);
+            color: var(--deep-pink);
+        }
+
+        .type-friendship {
+            background: rgba(255, 193, 7, 0.2);
+            color: #f57f17;
+        }
+
+        .type-secret {
+            background: rgba(156, 39, 176, 0.15);
+            color: #7b1fa2;
+        }
+
+        .type-compliment {
+            background: rgba(76, 175, 80, 0.15);
+            color: #2e7d32;
+        }
+
+        .message-content {
+            font-size: 15px;
+            color: var(--dark);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .message-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .message-date {
+            font-size: 12px;
+            color: rgba(136, 14, 79, 0.6);
+        }
+
+        .message-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-action {
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .btn-edit {
+            background: rgba(33, 150, 243, 0.15);
+            color: #1565c0;
+        }
+
+        .btn-edit:hover {
+            background: rgba(33, 150, 243, 0.3);
+            transform: scale(1.05);
+        }
+
+        .btn-delete {
+            background: rgba(244, 67, 54, 0.15);
+            color: #c62828;
+        }
+
+        .btn-delete:hover {
+            background: rgba(244, 67, 54, 0.3);
+            transform: scale(1.05);
+        }
+
+        .btn-send-email {
+            background: rgba(76, 175, 80, 0.15);
+            color: #2e7d32;
+        }
+
+        .btn-send-email:hover {
+            background: rgba(76, 175, 80, 0.3);
+            transform: scale(1.05);
+        }
+
+        /* Gallery Section */
+        .gallery-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .gallery-header h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 42px;
+            color: var(--deep-pink);
+            margin-bottom: 10px;
+        }
+
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .reason-card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 30px rgba(194, 24, 91, 0.15);
+            transition: all 0.4s ease;
+            cursor: default;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-10px) rotate(2deg);
+            box-shadow: 0 20px 50px rgba(194, 24, 91, 0.3);
+        }
+
+        .reason-emoji {
+            font-size: 50px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .reason-title {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--deep-pink);
+            margin-bottom: 8px;
+        }
+
+        .reason-desc {
+            font-size: 14px;
+            color: var(--dark);
+            line-height: 1.5;
+        }
+
+        /* Contact / Send Response Section */
+        .contact-container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .contact-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .contact-header h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 42px;
+            color: var(--deep-pink);
+            margin-bottom: 10px;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: var(--shadow);
+        }
+
+        .email-info {
+            text-align: center;
+            padding: 20px;
+            background: rgba(233, 30, 99, 0.1);
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .email-info span {
+            font-weight: 700;
+            color: var(--deep-pink);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 16px 30px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            z-index: 10000;
+            transform: translateX(120%);
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border-left: 4px solid var(--deep-pink);
+            font-weight: 500;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            border-left-color: #4caf50;
+        }
+
+        .toast.error {
+            border-left-color: #f44336;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            z-index: 5000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: modalPop 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes modalPop {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-content h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 28px;
+            color: var(--deep-pink);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .modal-buttons button {
+            flex: 1;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-state .empty-emoji {
+            font-size: 80px;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 28px;
+            color: var(--deep-pink);
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: var(--dark);
+            opacity: 0.7;
+        }
+
+        /* Search and Filter */
+        .controls-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 20px;
+            border: 2px solid rgba(194, 24, 91, 0.2);
+            border-radius: 15px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.7);
+            color: var(--dark);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus {
+            border-color: var(--deep-pink);
+            box-shadow: 0 0 20px rgba(194, 24, 91, 0.15);
+        }
+
+        .filter-select {
+            padding: 12px 20px;
+            border: 2px solid rgba(194, 24, 91, 0.2);
+            border-radius: 15px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.7);
+            color: var(--dark);
+            outline: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .counter-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient1);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-size: 14px;
+            font-weight: 700;
+            margin-left: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 20px;
+                gap: 5px;
+                border-bottom-left-radius: 20px;
+                border-bottom-right-radius: 20px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .valentine-card {
+                padding: 40px 25px;
+            }
+
+            .valentine-title {
+                font-size: 36px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-yes, .btn-no {
+                width: 100%;
+                max-width: 280px;
+            }
+
+            .big-heart {
+                font-size: 60px;
+            }
+
+            .controls-bar {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .valentine-title {
+                font-size: 28px;
+            }
+
+            .valentine-subtitle {
+                font-size: 15px;
+            }
+
+            .crud-header h2,
+            .gallery-header h2,
+            .contact-header h2 {
+                font-size: 32px;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(252, 228, 236, 0.5);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--pink);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--deep-pink);
+        }
+
+        /* Loading spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Pulse ring on buttons */
+        .pulse-ring {
+            animation: pulseRing 2s ease-out infinite;
+        }
+
+        @keyframes pulseRing {
+            0% { box-shadow: 0 0 0 0 rgba(194, 24, 91, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(194, 24, 91, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(194, 24, 91, 0); }
+        }
+
+        /* Valentine Response Tracker */
+        .response-tracker {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .response-tracker h4 {
+            color: var(--deep-pink);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .response-tracker .status {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .status-pending { color: #ff9800; }
+        .status-yes { color: #4caf50; }
+        .status-no { color: #f44336; }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Hearts Background -->
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" onclick="navigate('home')">💕 Valentine</a>
+            <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="active" onclick="navigate('home')" data-section="home">💝 Home</a></li>
+                <li><a href="#" onclick="navigate('messages')" data-section="messages">💌 Messages</a></li>
+                <li><a href="#" onclick="navigate('reasons')" data-section="reasons">💖 Reasons</a></li>
+                <li><a href="#" onclick="navigate('respond')" data-section="respond">📩 Respond</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HOME SECTION -->
+    <div class="section active" id="home">
+        <div class="hero">
+            <div class="valentine-card" id="valentineCard">
+                <span class="big-heart">💗</span>
+                <h1 class="valentine-title">Will You Be My Valentine?</h1>
+                <p class="valentine-subtitle">
+                    Every moment with you feels like a beautiful dream I never want to wake up from. 
+                    You make my heart skip a beat every single day. 🌹
+                </p>
+                <div class="buttons-container" id="buttonsContainer">
+                    <button class="btn-yes pulse-ring" onclick="handleYes()">Yes! 💕</button>
+                    <button class="btn-no" id="btnNo" onmouseover="runAway()" onclick="handleNo()">No 💔</button>
+                </div>
+            </div>
+
+            <!-- Yes Response -->
+            <div class="response-message" id="yesResponse">
+                <div class="valentine-card">
+                    <span class="response-emoji">🥰</span>
+                    <h2 class="response-text">Yaaay! You Made My Day!</h2>
+                    <p class="response-sub">I promise to make every day special for you! 💕🌹✨</p>
+                    <p class="response-sub" style="margin-top:15px; font-size:13px; opacity:0.7;">
+                        Your response has been sent to <strong>igotkurt@gmail.com</strong> 📧
+                    </p>
+                    <div class="response-tracker">
+                        <h4>Status</h4>
+                        <div class="status status-yes">✅ Response: YES! 💕</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- No Response -->
+            <div class="response-message" id="noResponse">
+                <div class="valentine-card">
+                    <span class="response-emoji">🥺</span>
+                    <h2 class="response-text">Oh no... Are you sure?</h2>
+                    <p class="response-sub">That's okay, I'll keep trying to win your heart! 💔</p>
+                    <p class="response-sub" style="margin-top:15px; font-size:13px; opacity:0.7;">
+                        Your response has been sent to <strong>igotkurt@gmail.com</strong> 📧
+                    </p>
+                    <button class="btn-yes" style="margin-top:20px;" onclick="resetValentine()">Give Me Another Chance? 🥺</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MESSAGES SECTION (CRUD) -->
+    <div class="section" id="messages">
+        <div class="crud-container">
+            <div class="crud-header">
+                <h2>💌 Love Messages</h2>
+                <p>Create, read, update & delete your sweet messages</p>
+            </div>
+
+            <!-- Message Form -->
+            <div class="message-form" id="messageForm">
+                <h3 style="font-family:'Dancing Script',cursive; font-size:24px; color:var(--deep-pink); margin-bottom:20px; text-align:center;" id="formTitle">
+                    ✍️ Write a New Message
+                </h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Your Name 💕</label>
+                        <input type="text" id="senderName" placeholder="Enter your name...">
+                    </div>
+                    <div class="form-group">
+                        <label>Message Type 🏷️</label>
+                        <select id="messageType">
+                            <option value="love">💕 Love</option>
+                            <option value="friendship">🤝 Friendship</option>
+                            <option value="secret">🤫 Secret Admirer</option>
+                            <option value="compliment">🌟 Compliment</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Your Sweet Message 💬</label>
+                    <textarea id="messageContent" placeholder="Write your heartfelt message here..."></textarea>
+                </div>
+                <button class="btn-submit" id="submitBtn" onclick="saveMessage()">
+                    💌 Send Message
+                </button>
+                <button class="btn-cancel" id="cancelBtn" onclick="cancelEdit()" style="display:none;">
+                    ✖ Cancel Editing
+                </button>
+                <input type="hidden" id="editingId" value="">
+            </div>
+
+            <!-- Controls -->
+            <div class="controls-bar">
+                <input type="text" class="search-box" placeholder="🔍 Search messages..." oninput="renderMessages()">
+                <select class="filter-select" onchange="renderMessages()">
+                    <option value="all">All Types</option>
+                    <option value="love">💕 Love</option>
+                    <option value="friendship">🤝 Friendship</option>
+                    <option value="secret">🤫 Secret</option>
+                    <option value="compliment">🌟 Compliment</option>
+                </select>
+            </div>
+
+            <!-- Messages List -->
+            <div class="messages-list" id="messagesList"></div>
+        </div>
+    </div>
+
+    <!-- REASONS SECTION -->
+    <div class="section" id="reasons">
+        <div class="gallery-container">
+            <div class="gallery-header">
+                <h2>💖 Reasons I Love You</h2>
+                <p>Every reason is a heartbeat dedicated to you</p>
+            </div>
+            <div class="reasons-grid">
+                <div class="reason-card">
+                    <span class="reason-emoji">😊</span>
+                    <div class="reason-title">Your Smile</div>
+                    <div class="reason-desc">Your smile lights up even the darkest days and fills my world with warmth.</div>
+                </div>
+                <div class="reason-card">
+                    <span class="reason-emoji">💪</span>
+                    <div class="reason-title">Your Strength</div>
+                    <div class="reason-desc">The way you face challenges with grace and courage inspires me every day.</div>
+                </div>
+                <div class="reason-card">
+                    <span class="reason-emoji">🤗</span>
+                    <div class="reason-title">Your Kindness</div>
+                    <div class="reason-desc">Your compassion for others shows what a beautiful soul you truly are.</div>
+                </div>
+                <div class="reason-card">
+                    <span class="reason-emoji">😂</span>
+                    <div class="reason-title">Your Laugh</div>
+                    <div class="reason-desc">The sound of your laughter is my favorite melody in the entire world.</div>
+                </div>
+                <div class="reason-card">
+                    <span class="reason-emoji">🧠</span>
+                    <div class="reason-title">Your Intelligence</div>
+                    <div class="reason-desc">Your brilliant mind and the way you think amazes me endlessly.</div>
+                </div>
+                <div class="reason-card">
+                    <span class="reason-emoji">🫂</span>
+                    <div class="reason-title">Your Hugs</div>
+                    <div class="reason-desc">Being wrapped in your arms feels like the safest place in the universe.</div>
+                </div>
+                <div class="reason-card">
+                    <span class="reason-emoji">✨</span>
+                    <div class="reason-title">Your Soul</div>
+                    <div class="reason-desc">Everything about you - seen and unseen - is absolutely magical.</div>
+                </div>
+                <div class="reason-card">
+                    <span class="reason-emoji">🌍</span>
+                    <div class="reason-title">You're My World</div>
+                    <div class="reason-desc">You are my everything. My world begins and ends with you.</div>
+                </div>
+                <div class="reason-card">
+                    <span class="reason-emoji">♾️</span>
+                    <div class="reason-title">Forever & Always</div>
+                    <div class="reason-desc">I could write infinite reasons, because my love for you is limitless.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESPOND SECTION -->
+    <div class="section" id="respond">
+        <div class="contact-container">
+            <div class="contact-header">
+                <h2>📩 Send Your Response</h2>
+                <p>Your answer will be sent directly via email</p>
+            </div>
+            <div class="contact-form">
+                <div class="email-info">
+                    📧 Response will be sent to: <span>igotkurt@gmail.com</span>
+                </div>
+                <div class="form-group">
+                    <label>Your Name 💕</label>
+                    <input type="text" id="responderName" placeholder="Your beautiful name...">
+                </div>
+                <div class="form-group">
+                    <label>Your Answer 💝</label>
+                    <select id="valentineAnswer">
+                        <option value="">-- Select Your Answer --</option>
+                        <option value="Yes">💕 Yes! I'd love to be your Valentine!</option>
+                        <option value="Maybe">🤔 Maybe... convince me more!</option>
+                        <option value="No">💔 Sorry, not this time...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Personal Message 💬</label>
+                    <textarea id="personalMessage" placeholder="Write something sweet (or sassy)..."></textarea>
+                </div>
+                <button class="btn-submit" onclick="sendResponse()">
+                    📩 Send Response to igotkurt@gmail.com
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal-content">
+            <h3>💔 Delete This Message?</h3>
+            <p style="text-align:center; color:var(--dark); margin-bottom:10px;">This action cannot be undone. Are you sure?</p>
+            <div class="modal-buttons">
+                <button class="btn-cancel" onclick="closeModal()">Keep It 💕</button>
+                <button class="btn-submit" onclick="confirmDelete()" style="background:linear-gradient(135deg, #f44336, #c62828);">Delete 🗑️</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ============== FLOATING HEARTS ==============
+        function createFloatingHearts() {
+            const container = document.getElementById('heartsBg');
+            const hearts = ['💕', '💗', '💖', '💝', '❤️', '💘', '💓', '💞', '🌹', '✨'];
+            
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.fontSize = (Math.random() * 20 + 12) + 'px';
+                heart.style.animationDuration = (Math.random() * 10 + 8) + 's';
+                heart.style.animationDelay = (Math.random() * 15) + 's';
+                container.appendChild(heart);
+            }
+        }
+        createFloatingHearts();
+
+        // ============== NAVIGATION ==============
+        function navigate(section) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(section).classList.add('active');
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            document.querySelector(`[data-section="${section}"]`).classList.add('active');
+            document.getElementById('navLinks').classList.remove('open');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('open');
+        }
+
+        // ============== VALENTINE YES/NO ==============
+        let noClickCount = 0;
+        const noTexts = [
+            "No 💔", "Are you sure? 🥺", "Really sure? 😢", 
+            "Think again! 💕", "Please? 🙏", "Pretty please? 🌹",
+            "I'll be sad 😭", "Give me a chance! 💝", "Last chance! 💘",
+            "Okay fine... just kidding, YES? 🥰"
+        ];
+
+        function runAway() {
+            noClickCount++;
+            const btn = document.getElementById('btnNo');
+            
+            if (noClickCount > 3) {
+                const x = (Math.random() - 0.5) * 200;
+                const y = (Math.random() - 0.5) * 100;
+                btn.style.transform = `translate(${x}px, ${y}px)`;
+            }
+            
+            if (noClickCount < noTexts.length) {
+                btn.textContent = noTexts[noClickCount];
+            }
+
+            // Make yes button bigger
+            const yesBtn = document.querySelector('.btn-yes');
+            const scale = 1 + (noClickCount * 0.08);
+            yesBtn.style.transform = `scale(${Math.min(scale, 1.6)})`;
+        }
+
+        function handleYes() {
+            document.getElementById('valentineCard').style.display = 'none';
+            document.getElementById('yesResponse').classList.add('show');
+            createConfetti();
+            sendValentineEmail('Yes');
+            showToast('💕 Your YES has been sent to igotkurt@gmail.com!', 'success');
+        }
+
+        function handleNo() {
+            noClickCount++;
+            if (noClickCount >= 8) {
+                document.getElementById('valentineCard').style.display = 'none';
+                document.getElementById('noResponse').classList.add('show');
+                sendValentineEmail('No');
+                showToast('💔 Your response has been sent to igotkurt@gmail.com', 'error');
+            } else {
+                const btn = document.getElementById('btnNo');
+                btn.textContent = noTexts[Math.min(noClickCount, noTexts.length - 1)];
+                const x = (Math.random() - 0.5) * 300;
+                const y = (Math.random() - 0.5) * 150;
+                btn.style.transform = `translate(${x}px, ${y}px)`;
+                btn.style.transition = 'transform 0.3s ease';
+            }
+        }
+
+        function resetValentine() {
+            noClickCount = 0;
+            document.getElementById('valentineCard').style.display = 'block';
+            document.getElementById('yesResponse').classList.remove('show');
+            document.getElementById('noResponse').classList.remove('show');
+            const btn = document.getElementById('btnNo');
+            btn.textContent = 'No 💔';
+            btn.style.transform = 'none';
+            document.querySelector('.btn-yes').style.transform = 'none';
+        }
+
+        // ============== CONFETTI ==============
+        function createConfetti() {
+            const colors = ['#ff6b9d', '#c2185b', '#e91e63', '#ffd700', '#ff4081', '#f48fb1', '#ce93d8', '#ef5350'];
+            const emojis = ['💕', '💗', '💖', '💝', '❤️', '🌹', '✨', '🎉', '💘'];
+            
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const piece = document.createElement('div');
+                    piece.className = 'confetti-piece';
+                    piece.style.left = Math.random() * 100 + 'vw';
+                    piece.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    piece.style.animationDelay = Math.random() * 0.5 + 's';
+                    
+                    if (Math.random() > 0.5) {
+                        piece.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                        piece.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    } else {
+                        piece.style.width = '10px';
+                        piece.style.height = '10px';
+                        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+                        piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                    }
+                    
+                    document.body.appendChild(piece);
+                    setTimeout(() => piece.remove(), 4000);
+                }, i * 30);
+            }
+        }
+
+        // ============== EMAIL FUNCTIONS ==============
+        function sendValentineEmail(answer) {
+            const subject = encodeURIComponent(`💕 Valentine Response: ${answer}!`);
+            const body = encodeURIComponent(
+                `Valentine Response\n` +
+                `==================\n\n` +
+                `Answer: ${answer}\n` +
+                `Date: ${new Date().toLocaleString()}\n\n` +
+                `This response was sent from the Valentine's Day website! 💕`
+            );
+            
+            // Open mailto link
+            window.open(`mailto:igotkurt@gmail.com?subject=${subject}&body=${body}`, '_blank');
+        }
+
+        function sendResponse() {
+            const name = document.getElementById('responderName').value.trim();
+            const answer = document.getElementById('valentineAnswer').value;
+            const message = document.getElementById('personalMessage').value.trim();
+
+            if (!name) { showToast('❌ Please enter your name!', 'error'); return; }
+            if (!answer) { showToast('❌ Please select your answer!', 'error'); return; }
+
+            const subject = encodeURIComponent(`💕 Valentine Response from ${name}: ${answer}`);
+            const body = encodeURIComponent(
+                `💕 Valentine's Day Response 💕\n` +
+                `================================\n\n` +
+                `From: ${name}\n` +
+                `Answer: ${answer}\n` +
+                `Personal Message: ${message || '(No message)'}\n` +
+                `Date: ${new Date().toLocaleString()}\n\n` +
+                `Sent with love from the Valentine's Day website! 💝`
+            );
+
+            window.open(`mailto:igotkurt@gmail.com?subject=${subject}&body=${body}`, '_blank');
+            
+            showToast(`💕 Response prepared for igotkurt@gmail.com!`, 'success');
+            
+            // Clear form
+            document.getElementById('responderName').value = '';
+            document.getElementById('valentineAnswer').value = '';
+            document.getElementById('personalMessage').value = '';
+        }
+
+        // ============== CRUD OPERATIONS ==============
+        let messages = JSON.parse(localStorage.getItem('valentineMessages') || '[]');
+        let deleteTargetId = null;
+
+        function generateId() {
+            return Date.now().toString(36) + Math.random().toString(36).substr(2);
+        }
+
+        function saveToStorage() {
+            localStorage.setItem('valentineMessages', JSON.stringify(messages));
+        }
+
+        function saveMessage() {
+            const name = document.getElementById('senderName').value.trim();
+            const type = document.getElementById('messageType').value;
+            const content = document.getElementById('messageContent').value.trim();
+            const editingId = document.getElementById('editingId').value;
+
+            if (!name) { showToast('❌ Please enter your name!', 'error'); return; }
+            if (!content) { showToast('❌ Please write a message!', 'error'); return; }
+
+            if (editingId) {
+                // UPDATE
+                const index = messages.findIndex(m => m.id === editingId);
+                if (index !== -1) {
+                    messages[index].name = name;
+                    messages[index].type = type;
+                    messages[index].content = content;
+                    messages[index].updatedAt = new Date().toISOString();
+                    showToast('✅ Message updated successfully!', 'success');
+                }
+                cancelEdit();
+            } else {
+                // CREATE
+                const newMessage = {
+                    id: generateId(),
+                    name: name,
+                    type: type,
+                    content: content,
+                    createdAt: new Date().toISOString(),
+                    updatedAt: null
+                };
+                messages.unshift(newMessage);
+                showToast('💌 Message created successfully!', 'success');
+            }
+
+            saveToStorage();
+            renderMessages();
+            clearForm();
+
+            // Also send via email
+            sendMessageEmail(name, type, content);
+        }
+
+        function sendMessageEmail(name, type, content) {
+            const subject = encodeURIComponent(`💌 New Valentine Message from ${name}`);
+            const body = encodeURIComponent(
+                `💌 Valentine Message\n` +
+                `====================\n\n` +
+                `From: ${name}\n` +
+                `Type: ${type}\n` +
+                `Message: ${content}\n` +
+                `Date: ${new Date().toLocaleString()}\n\n` +
+                `Sent from the Valentine's Day website! 💕`
+            );
+            window.open(`mailto:igotkurt@gmail.com?subject=${subject}&body=${body}`, '_blank');
+        }
+
+        function editMessage(id) {
+            const msg = messages.find(m => m.id === id);
+            if (!msg) return;
+
+            document.getElementById('senderName').value = msg.name;
+            document.getElementById('messageType').value = msg.type;
+            document.getElementById('messageContent').value = msg.content;
+            document.getElementById('editingId').value = msg.id;
+            document.getElementById('formTitle').textContent = '✏️ Edit Message';
+            document.getElementById('submitBtn').textContent = '💾 Update Message';
+            document.getElementById('cancelBtn').style.display = 'block';
+
+            document.getElementById('messageForm').scrollIntoView({ behavior: 'smooth' });
+            showToast('✏️ Editing message...', 'success');
+        }
+
+        function cancelEdit() {
+            document.getElementById('editingId').value = '';
+            document.getElementById('formTitle').textContent = '✍️ Write a New Message';
+            document.getElementById('submitBtn').textContent = '💌 Send Message';
+            document.getElementById('cancelBtn').style.display = 'none';
+            clearForm();
+        }
+
+        function clearForm() {
+            document.getElementById('senderName').value = '';
+            document.getElementById('messageType').value = 'love';
+            document.getElementById('messageContent').value = '';
+        }
+
+        function deleteMessage(id) {
+            deleteTargetId = id;
+            document.getElementById('deleteModal').classList.add('show');
+        }
+
+        function confirmDelete() {
+            if (deleteTargetId) {
+                messages = messages.filter(m => m.id !== deleteTargetId);
+                saveToStorage();
+                renderMessages();
+                showToast('🗑️ Message deleted!', 'success');
+            }
+            closeModal();
+        }
+
+        function closeModal() {
+            document.getElementById('deleteModal').classList.remove('show');
+            deleteTargetId = null;
+        }
+
+        function sendSingleEmail(id) {
+            const msg = messages.find(m => m.id === id);
+            if (!msg) return;
+            sendMessageEmail(msg.name, msg.type, msg.content);
+            showToast('📧 Email prepared!', 'success');
+        }
+
+        function renderMessages() {
+            const searchQuery = document.querySelector('.search-box') ? document.querySelector('.search-box').value.toLowerCase() : '';
+            const filterType = document.querySelector('.filter-select') ? document.querySelector('.filter-select').value : 'all';
+
+            let filtered = messages.filter(m => {
+                const matchesSearch = m.name.toLowerCase().includes(searchQuery) || m.content.toLowerCase().includes(searchQuery);
+                const matchesFilter = filterType === 'all' || m.type === filterType;
+                return matchesSearch && matchesFilter;
+            });
+
+            const container = document.getElementById('messagesList');
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <span class="empty-emoji">💌</span>
+                        <h3>No Messages Yet</h3>
+                        <p>Write your first love message above! Every word counts 💕</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(msg => {
+                const date = new Date(msg.createdAt);
+                const dateStr = date.toLocaleDateString('en-US', { 
+                    month: 'short', day: 'numeric', year: 'numeric', 
+                    hour: '2-digit', minute: '2-digit' 
+                });
+                const typeClass = `type-${msg.type}`;
+                const typeLabels = { love: '💕 Love', friendship: '🤝 Friendship', secret: '🤫 Secret', compliment: '🌟 Compliment' };
+
+                return `
+                    <div class="message-card">
+                        <div class="message-card-header">
+                            <span class="message-sender">💕 ${escapeHtml(msg.name)}</span>
+                            <span class="message-type ${typeClass}">${typeLabels[msg.type] || msg.type}</span>
+                        </div>
+                        <div class="message-content">${escapeHtml(msg.content)}</div>
+                        <div class="message-footer">
+                            <span class="message-date">📅 ${dateStr}${msg.updatedAt ? ' (edited)' : ''}</span>
+                            <div class="message-actions">
+                                <button class="btn-action btn-send-email" onclick="sendSingleEmail('${msg.id}')">📧 Email</button>
+                                <button class="btn-action btn-edit" onclick="editMessage('${msg.id}')">✏️ Edit</button>
+                                <button class="btn-action btn-delete" onclick="deleteMessage('${msg.id}')">🗑️ Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // ============== TOAST NOTIFICATION ==============
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3500);
+        }
+
+        // ============== SPARKLE CURSOR ==============
+        document.addEventListener('click', function(e) {
+            const sparkles = ['✨', '💕', '💗', '⭐', '💖'];
+            for (let i = 0; i < 3; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+                sparkle.style.left = (e.clientX + (Math.random() - 0.5) * 40) + 'px';
+                sparkle.style.top = (e.clientY + (Math.random() - 0.5) * 40) + 'px';
+                sparkle.style.fontSize = (Math.random() * 15 + 10) + 'px';
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 600);
+            }
+        });
+
+        // ============== INITIALIZE ==============
+        renderMessages();
+
+        // Add some sample messages if empty
+        if (messages.length === 0) {
+            messages = [
+                {
+                    id: generateId(),
+                    name: 'Secret Admirer',
+                    type: 'secret',
+                    content: 'You make every room brighter just by walking in. I hope you say yes! 🌹',
+                    createdAt: new Date(Date.now() - 86400000).toISOString(),
+                    updatedAt: null
+                },
+                {
+                    id: generateId(),
+                    name: 'Your Valentine',
+                    type: 'love',
+                    content: 'Every love story is beautiful, but ours is my favorite. Will you be mine forever? 💕',
+                    createdAt: new Date().toISOString(),
+                    updatedAt: null
+                }
+            ];
+            saveToStorage();
+            renderMessages();
+        }
+
+        // Close modal on outside click
+        document.getElementById('deleteModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // Keyboard shortcut - Escape to close modal
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>
